@@ -2,25 +2,43 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <title>Yerox AI: Yery 3.5</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <div><h1>Yerox AI</h1><p id="status">Yery 3.5: checking…</p></div>
-    <div>
-      <button id="new">New chat</button>
-      <button id="settings">Settings</button>
-    </div>
-  </header>
-  <main id="log" aria-live="polite"></main>
-  <footer>
-    <textarea id="input" rows="3" placeholder="Ask Yery 3.5 about your code" aria-label="Message"></textarea>
-    <button id="send">Send</button>
-  </footer>
+  <aside id="side">
+    <h1>Yerox AI</h1>
+    <button id="new" class="primary">New chat</button>
+    <input id="search" type="search" placeholder="Search chats" aria-label="Search chats">
+    <nav id="chats"></nav>
+    <button id="settings">Settings</button>
+  </aside>
+  <div id="shade"></div>
+  <section id="main">
+    <header>
+      <button id="menu" aria-label="Open chats">☰</button>
+      <div><strong>Yery 3.5</strong><p id="status">Loading…</p></div>
+      <button id="export">Export</button>
+    </header>
+    <main id="log" aria-live="polite"></main>
+    <footer>
+      <div class="composer">
+        <textarea id="input" rows="1" placeholder="Message Yery" aria-label="Message"></textarea>
+        <button id="send" class="primary">Send</button>
+      </div>
+      <small>Yery is a tiny experimental model and is often wrong.</small>
+    </footer>
+  </section>
+  <dialog id="dialog">
+    <h2>Settings</h2>
+    <label>Creativity <output id="tempOut"></output><input id="temp" type="range" min="0.2" max="1.2" step="0.1"></label>
+    <label>Reply length <output id="lenOut"></output><input id="len" type="range" min="30" max="150" step="10"></label>
+    <button id="clear">Delete all chats</button>
+    <button id="close" class="primary">Done</button>
+  </dialog>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
