@@ -1,0 +1,40 @@
+name: Train Yery
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: Training minutes (10 for a test run, up to 300)
+        default: "10"
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install datasets numpy
+      - run: python model/train.py
+        env:
+          MINUTES: ${{ inputs.minutes }}
+      - run: node model/parity.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yery-model
+          path: export
+      - run: cp export/model.json export/model.bin frontend/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend
+      - id: deploy
+        uses: actions/deploy-pages@v4
